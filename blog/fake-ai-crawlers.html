@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half the AI Crawlers Hitting My Tiny Site Were Fakes — BotCost.dev</title>
+<meta name="description" content="30 days of logs from a two-visitors-a-day site: 63% of requests hunted for secrets, scanners now ask for .claude and .cursor credentials, and half the 'AI crawlers' were impostors.">
+<link rel="canonical" href="https://botcost.dev/blog/fake-ai-crawlers">
+<meta property="og:title" content="Half the AI Crawlers Hitting My Tiny Site Were Fakes">
+<meta property="og:description" content="63% of requests hunted for secrets. Scanners now ask for .claude and .cursor credentials. Half the 'AI crawlers' were impostors.">
+<meta property="og:url" content="https://botcost.dev/blog/fake-ai-crawlers">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Half the AI Crawlers Hitting My Tiny Site Were Fakes">
+<meta name="twitter:description" content="63% of requests hunted for secrets. Half the 'AI crawlers' were impostors.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Half the AI Crawlers Hitting My Tiny Site Were Fakes","datePublished":"2026-12-04","author":{"@type":"Organization","name":"BotCost.dev"},"publisher":{"@type":"Organization","name":"BotCost.dev"},"mainEntityOfPage":"https://botcost.dev/blog/fake-ai-crawlers"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">BotCost<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="/analyze.html">Analyzer</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<article class="post">
+  <div class="kicker">Field notes · Bot traffic</div>
+  <h1>Half the AI Crawlers Hitting My Tiny Site Were Fakes</h1>
+  <div class="byline">BotCost.dev · December 4, 2026 · 6 min read</div>
+
+  <p>My site gets about two human visitors a day. In the last 30 days it also got 23,530 requests, and 63% of them were hunting for secret files: <code>.env</code>, git configs, cloud keys, and now AI-tool credentials like <code>.claude/.credentials.json</code> and <code>.cursor/mcp.json</code>.</p>
+  <p>I built <a href="/">BotCost</a> to show people what AI crawlers cost them in bandwidth. Then I looked at my own logs. The bots weren't costing me money. They were looking for keys, and half the ones calling themselves AI crawlers were lying.</p>
+
+  <h2>The setup</h2>
+  <p>botcost.dev is a small static site on Cloudflare Pages: a landing page, a browser-based log analyzer, and a signup form. It went live on May 11, 2026. I pulled everything Cloudflare kept on it through December 4.</p>
+  <ul>
+    <li><strong>Daily totals since launch:</strong> 208 days, 188,766 requests, unsampled.</li>
+    <li><strong>Request-level detail for the last 30 days</strong> (Nov 5 to Dec 4): path, user agent and status for each request. Cloudflare's free plan keeps 30 days of this and samples it at about 10%, so those counts are estimates.</li>
+    <li><strong>Real-browser page loads</strong> from Cloudflare Web Analytics, which only counts browsers that run its script. It keeps 26 weeks, so the launch week is missing.</li>
+  </ul>
+  <p>I sorted every request by the path it asked for: the site's real pages, secret and vulnerability probes, AI-tool key probes, guessed pages like <code>/about</code> and <code>/signin</code>, and everything else.</p>
+
+  <h2>63% of requests were hunting for secrets</h2>
+  <p>Of 23,530 requests in the last 30 days, 14,740 asked for files that should never be public. Another 8% guessed at pages the site doesn't have, like <code>/signin</code> and <code>/careers</code>. The 22% that hit real pages were mostly bots fetching the homepage too: real browsers loaded a page about 130 times in the whole month.</p>
+  <div class="figure" role="img" aria-label="Bar chart: what the 14,740 secret-hunting requests asked for over the last 30 days">
+    <div class="ftitle">Two-thirds of the secret hunting went after WordPress and .env files</div>
+    <div class="fsub">14,740 requests, Nov 5 to Dec 4, 2026 (estimated from a 10% sample)</div>
+      <div class="hbar"><div class="lab">WordPress / PHP exploits</div><div class="row"><div class="bar" style="width:80.0%"></div><span class="val">5,430 &middot; 36.8%</span></div></div>
+      <div class="hbar"><div class="lab">.env files</div><div class="row"><div class="bar" style="width:62.5%"></div><span class="val">4,240 &middot; 28.8%</span></div></div>
+      <div class="hbar"><div class="lab">Other probes</div><div class="row"><div class="bar" style="width:36.1%"></div><span class="val">2,450 &middot; 16.6%</span></div></div>
+      <div class="hbar"><div class="lab">Deploy &amp; infra config</div><div class="row"><div class="bar" style="width:11.6%"></div><span class="val">790 &middot; 5.4%</span></div></div>
+      <div class="hbar"><div class="lab">Cloud keys (AWS, GCP, Firebase)</div><div class="row"><div class="bar" style="width:9.3%"></div><span class="val">630 &middot; 4.3%</span></div></div>
+      <div class="hbar"><div class="lab">Git repos</div><div class="row"><div class="bar" style="width:5.5%"></div><span class="val">370 &middot; 2.5%</span></div></div>
+      <div class="hbar"><div class="lab hl">AI-tool keys &amp; configs</div><div class="row"><div class="bar hl" style="width:4.4%"></div><span class="val">300 &middot; 2.0%</span></div></div>
+      <div class="hbar"><div class="lab">Login &amp; admin panels</div><div class="row"><div class="bar" style="width:3.8%"></div><span class="val">260 &middot; 1.8%</span></div></div>
+      <div class="hbar"><div class="lab">Backups &amp; dumps</div><div class="row"><div class="bar" style="width:3.1%"></div><span class="val">210 &middot; 1.4%</span></div></div>
+      <div class="hbar"><div class="lab">SSH keys</div><div class="row"><div class="bar" style="width:1%"></div><span class="val">60 &middot; 0.4%</span></div></div>
+    <div class="src">Source: Cloudflare request analytics for botcost.dev</div>
+  </div>
+  <p>WordPress exploits and <code>.env</code> files made up two-thirds of it, on a site that has never run WordPress or PHP. The scanners don't check what you run first. They try everything on every domain they can find.</p>
+
+  <h2>AI-tool credentials are on the wordlists now</h2>
+  <p>About 300 requests in 30 days went after 23 different paths that only make sense if you use AI coding tools. Scanners are guessing that developers deploy their AI configs along with their code.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Path</th><th>What it would leak</th></tr></thead>
+    <tbody>
+      <tr><td><code>/.claude/.credentials.json</code> (plus <code>//</code>, <code>./</code> and <code>%2f</code> variants)</td><td>Claude Code login tokens</td></tr>
+      <tr><td><code>/.cursor/mcp.json</code>, <code>/mcp.json</code>, <code>/.well-known/mcp.json</code></td><td>MCP server configs, often with API keys inline</td></tr>
+      <tr><td><code>/.anthropic/config.json</code>, <code>/anthropic/.env</code></td><td>Anthropic API keys</td></tr>
+      <tr><td><code>/.openai/config.json</code>, <code>/openai/credentials.json</code>, <code>/%2Fopenai%2F.env</code></td><td>OpenAI API keys</td></tr>
+      <tr><td><code>/llm/.env</code>, <code>/src/llm/azure_openai.py</code>, <code>/azure-openai-webapp/.env</code></td><td>Keys in LLM app code</td></tr>
+      <tr><td><code>/.continue/config.json</code>, <code>/copilot/.workspace</code></td><td>Other coding-assistant configs</td></tr>
+      <tr><td><code>/api/model/invoke</code></td><td>An open model endpoint to run on your bill</td></tr>
+    </tbody>
+  </table></div>
+  <p>The variants matter. <code>.claude//.credentials.json</code> and <code>.claude%2f.credentials.json</code> exist to slip past servers and firewall rules that only block the exact path. Someone is putting real work into this list.</p>
+  <p>It is a small share of the total, but these keys are worth far more than a WordPress login. Anyone holding a leaked model key can spend on your account until you notice.</p>
+
+  <h2>Half the "AI crawlers" were fakes</h2>
+  <p>570 requests in 30 days used the name of a known AI crawler. 280 of them, 49%, went straight to secret-file paths. A real crawler reading pages for search or training has no reason to ask for <code>/.env</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Claimed name</th><th class="num">Requests</th><th class="num">Went to secret paths</th></tr></thead>
+    <tbody>
+      <tr><td>Amazonbot</td><td class="num">110</td><td class="num"><span class="bad">110 (all)</span></td></tr>
+      <tr><td>OAI-SearchBot</td><td class="num">110</td><td class="num"><span class="bad">30</span></td></tr>
+      <tr><td>Perplexity-User</td><td class="num">70</td><td class="num"><span class="bad">70 (all)</span></td></tr>
+      <tr><td>YouBot</td><td class="num">40</td><td class="num"><span class="bad">40 (all)</span></td></tr>
+      <tr><td>ChatGPT-User</td><td class="num">40</td><td class="num"><span class="bad">20</span></td></tr>
+      <tr><td>Claude-SearchBot</td><td class="num">10</td><td class="num"><span class="bad">10 (all)</span></td></tr>
+      <tr><td>CCBot, cohere-ai, PetalBot, Claude-User, ClaudeBot, PerplexityBot</td><td class="num">190</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every request calling itself Amazonbot, Perplexity-User or YouBot was a scanner wearing a borrowed name. The trick works because many sites allow known AI crawlers through while blocking unknown bots.</p>
+  <p>The rest of the secret hunters didn't bother with a bot name. <strong>77% of them sent an ordinary Chrome or Safari user agent.</strong> Only 1.7% identified themselves as security scanners. If you filter bots by user agent, you let almost all of this through.</p>
+
+  <h2>The cost was nothing; the mistake was a 200</h2>
+  <p>All 188,766 requests since launch moved 0.86 GB. On a small static site that is free or close to it. The bandwidth argument for blocking bots only starts to matter at real scale.</p>
+  <p>What did matter: until December 4 my site answered every unknown path with its homepage and a <code>200 OK</code>. That is the default single-page-app fallback on Cloudflare Pages when there is no <code>404.html</code>. Nothing leaked, because the homepage is all there was to send back. But <strong>74% of the secret probes got a 200</strong>, and to a scanner a 200 on <code>/.env</code> says "worth a closer look." I added a real 404 page, and the probes now get 404s.</p>
+  <p>The probes also weren't all generic. About 60 asked for <code>/wrangler.toml</code>, the config file for Cloudflare Workers, on a site that runs a Cloudflare Worker.</p>
+
+  <h2>What to check on your own site</h2>
+  <ol>
+    <li><strong>Request <code>/.env</code> and <code>/does-not-exist</code> yourself.</strong> You want a 404 for both. A 200 for anything you never published is the mistake above.</li>
+    <li><strong>Make sure no AI-tool config ships with your build.</strong> Add <code>.claude/</code>, <code>.cursor/</code>, <code>mcp.json</code>, <code>.env*</code> and <code>wrangler.toml</code> to your deploy ignore list, not just <code>.gitignore</code>.</li>
+    <li><strong>Never put API keys in client-side code or MCP configs that get deployed.</strong> Keep them in your host's environment variables.</li>
+    <li><strong>Don't trust a bot's name.</strong> Verify crawlers against the IP ranges their operators publish before letting them past a block.</li>
+    <li><strong>Don't rely on user-agent blocking.</strong> Most secret hunters look like Chrome. Firewall rules on probe paths and rate limits don't depend on what a bot calls itself.</li>
+  </ol>
+
+  <h2>Try it on your logs</h2>
+  <p>I built <a href="/">BotCost</a> to answer "what are AI bots costing me?" My own data says the better question for most sites is "who is hunting my keys, and who is pretending to be a crawler?" That is where the tool is heading next. The analyzer runs in your browser, and your log never leaves your machine. It's open source on <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>.</p>
+  <p>I'm publishing the anonymized 30-day path and user-agent data behind this post next. I'm curious whether others see the same AI-credential probes. If you check your logs for <code>.claude</code>, <code>.cursor</code> or <code>mcp.json</code>, open an issue on the repo and tell me what you find.</p>
+
+  <div class="cta">
+    <p><strong>See what's hitting your site.</strong> Drop in an Nginx, Apache, Cloudflare or Vercel log. Nothing is uploaded.</p>
+    <a class="btn-primary" href="/analyze.html">ANALYZE YOUR LOGS →</a>
+    <a class="btn-secondary" href="/signup">PRO EARLY ACCESS</a>
+  </div>
+</article>
+
+<footer>
+  <span>BotCost.dev — Know what AI bots are costing you</span>
+  <span><a href="/blog/">Blog</a> · <a href="/pricing">Pricing</a> · <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a> · © 2026</span>
+</footer>
+
+</body>
+</html>
