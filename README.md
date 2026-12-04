@@ -17,7 +17,7 @@ Log analysis runs entirely in your browser. The log file is read with the FileRe
 
 ### Email waitlist
 
-- Optional. Nothing is sent unless you type your email and press Notify me.
+- Optional. Nothing is sent unless you type your email on the pricing or sign-up page and submit it.
 - Stored: your email address and the date you signed up, in a Cloudflare D1 database. Nothing else (no IP address, no log data, no tracking).
 - Used only to email you about BotCost updates. Never sold or shared.
 - To be removed, reply to any update email and your address will be deleted.
@@ -28,6 +28,11 @@ Log analysis runs entirely in your browser. The log file is read with the FileRe
 |---|---|
 | `index.html` | Landing page |
 | `analyze.html` | The analyzer: parser, bot database, cost model and rule generator in one file |
+| `pricing.html` | Free vs Pro comparison, with the Pro early-access form |
+| `signup.html` | Pro early-access sign-up |
+| `signup.js` | Posts the sign-up email to the Worker |
+| `404.html` | Real 404 page (without it, Cloudflare Pages serves `index.html` with a 200 for every unknown path) |
+| `site.css` | Shared styles |
 | `worker.js` | Cloudflare Worker that stores email sign-ups in D1 |
 | `schema.sql` | D1 table for the sign-ups |
 | `wrangler.toml.example` | Worker config template |

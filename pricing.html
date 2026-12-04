@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — BotCost.dev</title>
+<meta name="description" content="BotCost is free and open source: analyze your server logs in the browser, nothing uploaded. BotCost Pro adds hosted analysis, scheduled reports and new-crawler alerts.">
+<meta property="og:title" content="BotCost pricing — Free analyzer, Pro coming soon">
+<meta property="og:description" content="Free, open-source AI-bot cost analyzer. Pro adds scheduled reports and alerts.">
+<meta property="og:url" content="https://botcost.dev/pricing">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://botcost.dev/pricing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">BotCost<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="/analyze.html">Analyzer</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>
+    <span class="nav-badge">● BETA</span>
+  </div>
+</nav>
+
+<section class="pricing-page">
+  <h1>Free to run. <em>Pro</em> to forget about.</h1>
+  <p class="sub">The analyzer is open source and always free. Pro is for people who would rather get the report in their inbox than export a log every week.</p>
+
+  <div class="tiers two">
+    <div class="tier">
+      <div class="tier-name">Free · Open source</div>
+      <div class="tier-price">$0<sub> forever</sub></div>
+      <div class="tier-limit">Runs in your browser. Your log never leaves your machine.</div>
+      <ul>
+        <li>Nginx, Apache, Cloudflare CSV and Vercel JSON logs, up to 50 MB</li>
+        <li>19 AI crawler fingerprints, matched by user agent and published IP ranges</li>
+        <li>Bandwidth and compute cost, projected monthly and yearly</li>
+        <li>Block rules for Cloudflare WAF (Free and Pro), Nginx, Next.js and robots.txt</li>
+        <li>MIT licensed. Self-host it, fork it, fix the bot list</li>
+      </ul>
+      <div class="tier-cta">
+        <a class="btn-primary" href="/analyze.html">ANALYZE YOUR LOGS →</a>
+        <div class="form-note">No account · Nothing uploaded</div>
+      </div>
+    </div>
+
+    <div class="tier featured">
+      <div class="tier-name">Pro <span class="soon">Coming soon</span></div>
+      <div class="tier-price">TBD<sub> / month</sub></div>
+      <div class="tier-limit">Founding members lock in the launch price for life.</div>
+      <ul>
+        <li>Read-only connection to Cloudflare or Vercel logs. No exports</li>
+        <li>Weekly cost report by email, with week-over-week change</li>
+        <li>Same-day alert when a new crawler starts pulling real bandwidth</li>
+        <li>Block rule attached to every alert, ready to paste</li>
+        <li>Multiple sites in one report</li>
+      </ul>
+      <div class="tier-cta">
+        <form class="form-wrap" id="signup-form" novalidate>
+          <input type="email" id="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required maxlength="254">
+          <button type="submit" id="submit-btn">EARLY ACCESS →</button>
+        </form>
+        <div class="success-msg" id="success-msg">You're on the list. We'll email you when Pro opens, and nothing else.</div>
+        <div class="error-msg" id="error-msg"></div>
+        <div class="form-note">Launch updates only · Never sold or shared · Reply to any email to be removed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Questions</h2>
+  <dl>
+    <dt>Will the free analyzer stay free?</dt>
+    <dd>Yes. It's MIT licensed and lives on GitHub. Pro is a hosted service around it, not a paywall in front of it.</dd>
+    <dt>What does Pro cost?</dt>
+    <dd>Not set yet. The early-access list gets the number first, and whatever it is on launch day is what founding members keep paying.</dd>
+    <dt>Does Pro see my logs?</dt>
+    <dd>Pro reads request metadata (user agent, path, bytes, timestamp) through a read-only API token you can revoke at any time. It doesn't store request bodies or page content.</dd>
+    <dt>What happens to my email?</dt>
+    <dd>It's stored with the sign-up date in a Cloudflare D1 database, used for BotCost launch updates, and nothing else. Reply to any update and it's deleted.</dd>
+  </dl>
+</section>
+
+<footer>
+  <span>BotCost.dev — Know what AI bots are costing you</span>
+  <span><a href="/signup">Pro early access</a> · <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a> · © 2026</span>
+</footer>
+
+<script src="signup.js"></script>
+</body>
+</html>

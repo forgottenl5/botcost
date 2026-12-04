@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BotCost Pro early access — BotCost.dev</title>
+<meta name="description" content="Get early access to BotCost Pro: hosted log analysis, scheduled reports and alerts when a new AI crawler shows up. Or star the open-source analyzer on GitHub.">
+<meta property="og:title" content="BotCost Pro early access">
+<meta property="og:description" content="Hosted AI-bot cost reports, scheduled and alerting. Join the early access list.">
+<meta property="og:url" content="https://botcost.dev/signup">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://botcost.dev/signup">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">BotCost<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="/analyze.html">Analyzer</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>
+    <span class="nav-badge">● BETA</span>
+  </div>
+</nav>
+
+<section class="hero hero-tight">
+  <div class="threat-badge"><span class="pulse"></span> Pro · Early access</div>
+  <h1>Get the report <em>without</em><br>uploading a log</h1>
+  <p class="sub">BotCost Pro connects to your Cloudflare or Vercel account, runs the same analysis on a schedule, and emails you when a new AI crawler starts hitting your site. We're building it now. Leave your email and you'll be first in, at the founding-member price.</p>
+
+  <form class="form-wrap" id="signup-form" novalidate>
+    <input type="email" id="email" name="email" placeholder="you@yourcompany.com" autocomplete="email" required maxlength="254">
+    <button type="submit" id="submit-btn">GET EARLY ACCESS →</button>
+  </form>
+  <div class="success-msg" id="success-msg">You're on the list. We'll email you when Pro opens, and nothing else.</div>
+  <div class="error-msg" id="error-msg"></div>
+  <div class="form-note">Used only for BotCost launch updates · Never sold or shared · Reply to any email to be removed</div>
+
+  <div class="or-divider"><span>or</span></div>
+
+  <a class="btn-secondary" href="https://github.com/forgottenl5/botcost" rel="noopener">★ STAR ON GITHUB FOR RELEASES</a>
+  <div class="form-note">No email needed · MIT licensed · Runs in your browser</div>
+</section>
+
+<section class="how">
+  <h2>What Pro adds</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01 — CONNECT</div>
+      <h3>No more log exports</h3>
+      <p>Read-only connection to Cloudflare or Vercel logs. The free analyzer keeps working for everyone else.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02 — SCHEDULE</div>
+      <h3>Weekly cost report</h3>
+      <p>Which bots, how many requests, what it cost, and how it changed since last week. One email, no dashboard to check.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03 — ALERT</div>
+      <h3>New crawler alerts</h3>
+      <p>When a crawler you haven't seen before starts pulling real bandwidth, you hear about it the same day, with the block rule attached.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>BotCost.dev — Know what AI bots are costing you</span>
+  <span><a href="/pricing">Pricing</a> · <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a> · © 2026</span>
+</footer>
+
+<script src="signup.js"></script>
+</body>
+</html>

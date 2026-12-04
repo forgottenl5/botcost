@@ -1,1 +1,5 @@
 / /index.html 200
+/auth/signup /signup 301
+/auth/* /signup 301
+/login /signup 301
+/register /signup 301
