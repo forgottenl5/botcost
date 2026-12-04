@@ -1,0 +1,13 @@
+claimed_name,requests_est,requests_to_probe_paths_est
+Amazonbot,110,110
+OAI-SearchBot,110,30
+CCBot,80,0
+Perplexity-User,70,70
+cohere-ai,40,0
+YouBot,40,40
+ChatGPT-User,40,20
+PetalBot,30,0
+Claude-User,20,0
+PerplexityBot,10,0
+ClaudeBot,10,0
+Claude-SearchBot,10,10
