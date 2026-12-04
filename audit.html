@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot audit: real vs fake crawlers and what they cost — BotCost</title>
+<meta name="description" content="Send a week of server logs and get a bot audit: real vs fake crawlers, bandwidth cost per bot, and ready-to-paste block rules. $79, delivered in 3 business days.">
+<meta property="og:title" content="Bot audit — BotCost">
+<meta property="og:description" content="Send a week of server logs and get a bot audit: real vs fake crawlers, bandwidth cost per bot, and ready-to-paste block rules. $79, delivered in 3 business days.">
+<meta property="og:url" content="https://botcost.dev/audit">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://botcost.dev/audit">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">BotCost<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="/analyze.html">Analyzer</a>
+    <a href="/verify">Verify a bot</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>
+    <span class="nav-badge">● BETA</span>
+  </div>
+</nav>
+<section class="pricing-page">
+  <h1>Bot audit. <em>$79</em>, once.</h1>
+  <p class="sub">Send a week of server logs. Get back a short report on every bot that hit your site: which are real, which are fakes wearing a real crawler's name, what each one costs you, and the exact rules to stop the ones you don't want.</p>
+
+  <div class="tiers two">
+    <div class="tier">
+      <div class="tier-name">What you get</div>
+      <ul>
+        <li>Every crawler and scanner in your logs, grouped by who really sent it</li>
+        <li>Real vs fake check for each "AI crawler", using published IP ranges and DNS</li>
+        <li>Bandwidth and request cost per bot, projected monthly</li>
+        <li>Probe and exploit attempts (.env, wp-login, .git) and whether your site answered them</li>
+        <li>Ready-to-paste block rules for your setup: Cloudflare, Nginx, Apache, Vercel or Next.js</li>
+        <li>One round of follow-up questions by email</li>
+      </ul>
+    </div>
+    <div class="tier featured">
+      <div class="tier-name">Request an audit</div>
+      <div class="tier-price">$79<sub> one-time</sub></div>
+      <div class="tier-limit">You pay only after we confirm we can read your log format.</div>
+      <form id="audit-form" class="audit-form" novalidate>
+        <input type="email" id="a-email" placeholder="you@yourcompany.com" autocomplete="email" required maxlength="254">
+        <input type="text" id="a-site" placeholder="Your site (e.g. example.com)" maxlength="200">
+        <select id="a-host">
+          <option value="">Where is it hosted?</option>
+          <option>Cloudflare</option><option>Vercel</option><option>Netlify</option>
+          <option>Own server (Nginx/Apache)</option><option>WordPress host</option><option>Other</option>
+        </select>
+        <textarea id="a-note" rows="3" maxlength="350" placeholder="Anything we should know? (optional)"></textarea>
+        <button type="submit" id="a-btn" class="btn-primary">REQUEST AUDIT →</button>
+      </form>
+      <div class="success-msg" id="a-ok">Got it. We'll email you within one business day with how to send your logs.</div>
+      <div class="error-msg" id="a-err"></div>
+      <div class="form-note">No payment now · We reply by email</div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Questions</h2>
+  <dl>
+    <dt>How do I send logs?</dt>
+    <dd>We reply with a private upload link. A week of access logs is usually enough. Cloudflare, Vercel and Netlify exports and standard Nginx/Apache logs all work.</dd>
+    <dt>What happens to my logs?</dt>
+    <dd>They are used only for your audit and deleted when it's delivered. Logs contain visitor IP addresses, so if you're under GDPR you can strip or truncate the last part of human visitors' IPs first; crawler checks still work on the rest.</dd>
+    <dt>Can I just do it myself?</dt>
+    <dd>Yes. The <a href="/analyze.html">analyzer</a> and the <a href="/verify">bot checker</a> are free and run in your browser. The audit is for when you'd rather have someone read the results and write the rules for your setup.</dd>
+    <dt>What if my log format isn't supported?</dt>
+    <dd>We tell you before you pay anything.</dd>
+  </dl>
+</section>
+<footer>
+  <span>BotCost.dev — Know what AI bots are costing you</span>
+  <span><a href="/verify">Verify a bot</a> · <a href="/audit">Bot audit</a> · <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a> · © 2026</span>
+</footer>
+<script src="/audit.js"></script>
+</body></html>

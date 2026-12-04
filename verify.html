@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is this bot real? Verify GPTBot, Googlebot, ClaudeBot and other crawlers — BotCost</title>
+<meta name="description" content="Paste an IP and user agent, or a block of log lines, and check them against the IP ranges AI and search companies publish. Free, runs in your browser.">
+<meta property="og:title" content="Is this bot real? Verify GPTBot, Googlebot, ClaudeBot and other crawlers — BotCost">
+<meta property="og:description" content="Paste an IP and user agent, or a block of log lines, and check them against the IP ranges AI and search companies publish. Free, runs in your browser.">
+<meta property="og:url" content="https://botcost.dev/verify">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://botcost.dev/verify">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">BotCost<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="/analyze.html">Analyzer</a>
+    <a href="/verify">Verify a bot</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing">Pricing</a>
+    <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a>
+    <span class="nav-badge">● BETA</span>
+  </div>
+</nav>
+<section class="verify-page">
+  <h1>Is this bot <em>real</em>?</h1>
+  <p class="sub">Anyone can put "GPTBot" in a user agent. On our own site about half the "AI crawlers" were fakes. Check yours against the IP ranges the AI and search companies publish.</p>
+
+  <form id="check-form" class="verify-form" novalidate>
+    <label for="input">Paste one log line, or up to 2,000 lines from your access log</label>
+    <textarea id="input" rows="6" spellcheck="false" placeholder='20.171.206.15 - - [04/Dec/2026:10:00:00 +0000] "GET / HTTP/1.1" 200 512 "-" "Mozilla/5.0 ... GPTBot/1.2; +https://openai.com/gptbot"'></textarea>
+    <div class="verify-or">or enter them separately</div>
+    <div class="verify-row">
+      <input id="ip" type="text" placeholder="IP address (IPv4 or IPv6)" autocomplete="off" spellcheck="false">
+      <input id="ua" type="text" placeholder="User agent" autocomplete="off" spellcheck="false">
+    </div>
+    <button type="submit" class="btn-primary">CHECK →</button>
+    <div class="form-note" id="ranges-note">Loading published IP lists…</div>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+  <div id="audit-cta" style="display:none">
+<div class="audit-box">
+  <div class="cta-lead">Want the whole picture for your site?</div>
+  <p>Send a week of logs and get a <strong>bot audit</strong>: which crawlers are real, which are fakes, what each costs you in bandwidth, and ready-to-paste rules to block the bad ones. Delivered within 3 business days.</p>
+  <a class="btn-primary" href="/audit">BOT AUDIT · $79 →</a>
+</div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>How it works</h2>
+  <dl>
+    <dt>What counts as "real"?</dt>
+    <dd>The IP is inside the official range list the company publishes for that crawler (OpenAI, Google, Microsoft, Perplexity, Apple, DuckDuckGo, Common Crawl), or, for crawlers verified by DNS (Googlebot, Bingbot, Applebot, Amazonbot, Yandex, Baidu), its reverse DNS name belongs to the company and resolves back to the same IP.</dd>
+    <dt>Why "can't verify"?</dt>
+    <dd>Some companies publish neither an IP list nor a DNS rule for their crawlers. For those, nobody can prove a request is genuine from the log alone. Treat them by behaviour: what they request and how much.</dd>
+    <dt>Does my log leave my browser?</dt>
+    <dd>No. Matching happens on this page. For DNS-verified crawlers the page asks Cloudflare's public DNS (cloudflare-dns.com) for the reverse name of the IP being checked, the same lookup any server does. Nothing is sent to BotCost.</dd>
+    <dt>How fresh are the IP lists?</dt>
+    <dd>They are downloaded from the companies' own files and refreshed regularly; the date is shown under the form. The update script is in the <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub repo</a>.</dd>
+  </dl>
+</section>
+<footer>
+  <span>BotCost.dev — Know what AI bots are costing you</span>
+  <span><a href="/verify">Verify a bot</a> · <a href="/audit">Bot audit</a> · <a href="https://github.com/forgottenl5/botcost" rel="noopener">GitHub</a> · © 2026</span>
+</footer>
+<script src="/verify.js"></script>
+</body></html>

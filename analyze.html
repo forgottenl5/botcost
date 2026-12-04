@@ -754,6 +754,7 @@ function tplReport() {
     + '<div class="cta-s">' + (noBots?"No known AI bots found. Try a different log file or date range.":"Generate a ready-to-paste WAF rule for Cloudflare, Nginx, or Next.js.") + '</div>'
     + (!noBots?'<button class="btn-r" id="waf-btn">GENERATE WAF RULES &rarr;</button>':"")
     + '<button class="btn-g" id="reset-btn">Analyze another file</button>'
+    + '<div class="cta-s" style="margin-top:14px">Are those crawlers real? <a href="/verify" style="color:inherit">Check them against published IP ranges</a>, or get a <a href="/audit" style="color:inherit">$79 bot audit</a> with fakes, costs and block rules written for your setup.</div>'
     + '</div></div>';
 }
 

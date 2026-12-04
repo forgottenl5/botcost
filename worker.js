@@ -1,10 +1,11 @@
 // BotCost waitlist Worker
-// Stores email sign-ups in a Cloudflare D1 database.
+// Stores Pro early-access sign-ups and bot-audit requests in a Cloudflare D1 database.
 // Served on the site's own domain at /api/subscribe (see wrangler.toml.example).
 
 const ALLOWED_ORIGINS = ["https://botcost.dev", "https://www.botcost.dev"];
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/;
-const MAX_BODY_BYTES = 1024;
+const MAX_BODY_BYTES = 2048;
+const clean = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "");
 
 export default {
   async fetch(request, env) {
@@ -35,10 +36,11 @@ export default {
     if (declared > MAX_BODY_BYTES) return json({ error: "Request too large" }, 413);
 
     let email = "";
+    let body = {};
     try {
       const text = await request.text();
       if (text.length > MAX_BODY_BYTES) return json({ error: "Request too large" }, 413);
-      const body = JSON.parse(text);
+      body = JSON.parse(text) || {};
       email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     } catch {
       return json({ error: "Invalid request" }, 400);
@@ -49,9 +51,15 @@ export default {
     }
 
     try {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO waitlist (email, created_at) VALUES (?, datetime('now'))"
-      ).bind(email).run();
+      if (body.kind === "audit") {
+        await env.DB.prepare(
+          "INSERT INTO audit_requests (email, site, host, note, created_at) VALUES (?, ?, ?, ?, datetime('now'))"
+        ).bind(email, clean(body.site, 200), clean(body.host, 60), clean(body.note, 400)).run();
+      } else {
+        await env.DB.prepare(
+          "INSERT OR IGNORE INTO waitlist (email, created_at) VALUES (?, datetime('now'))"
+        ).bind(email).run();
+      }
     } catch (err) {
       // Log details server-side only; never return internal errors to the browser.
       console.error("waitlist insert failed", err);
