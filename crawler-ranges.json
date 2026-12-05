@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-04T22:04Z",
+ "updated": "2026-12-05T21:35Z",
  "bots": {
   "gptbot": {
    "owner": "OpenAI",
    "sources": [
     "https://openai.com/gptbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "132.196.86.0/24",
     "172.182.202.0/25",
@@ -33,7 +33,7 @@
    "sources": [
     "https://openai.com/searchbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "104.210.140.128/28",
     "13.66.216.176/28",
@@ -81,7 +81,7 @@
    "sources": [
     "https://openai.com/chatgpt-user.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "104.208.184.192/28",
     "104.210.139.192/28",
@@ -456,7 +456,7 @@
    "sources": [
     "https://developers.google.com/static/search/apis/ipranges/googlebot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "192.178.4.0/27",
     "192.178.4.128/27",
@@ -782,7 +782,7 @@
    "sources": [
     "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "108.177.2.0/27",
     "108.177.2.128/27",
@@ -1064,7 +1064,7 @@
     "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers.json",
     "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers-google.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "107.178.192.0/27",
     "107.178.192.128/27",
@@ -2669,7 +2669,7 @@
    "sources": [
     "https://www.bing.com/toolbox/bingbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "13.66.139.0/24",
     "13.66.144.0/24",
@@ -2707,7 +2707,7 @@
    "sources": [
     "https://www.perplexity.ai/perplexitybot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "107.20.236.150/32",
     "18.210.92.235/32",
@@ -2737,7 +2737,7 @@
    "sources": [
     "https://www.perplexity.ai/perplexity-user.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "18.97.43.80/32",
     "18.97.43.81/32",
@@ -2756,7 +2756,7 @@
    "sources": [
     "https://search.developer.apple.com/applebot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "17.166.150.0/24",
     "17.166.151.0/24",
@@ -2789,7 +2789,7 @@
    "sources": [
     "https://duckduckgo.com/duckduckbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "104.43.54.127/32",
     "104.43.55.116/32",
@@ -3284,7 +3284,7 @@
    "sources": [
     "https://duckduckgo.com/duckassistbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "104.43.54.127/32",
     "104.43.55.116/32",
@@ -3779,13 +3779,36 @@
    "sources": [
     "https://index.commoncrawl.org/ccbot.json"
    ],
-   "fetched": "2026-12-04T22:04Z",
+   "fetched": "2026-12-05T21:35Z",
    "prefixes": [
     "18.97.14.80/29",
     "18.97.14.88/30",
     "18.97.9.168/29",
     "2600:1f28:365:8000::/56",
     "3.41.188.32/29"
+   ]
+  },
+  "claude": {
+   "owner": "Anthropic",
+   "sources": [
+    "https://claude.com/crawling/bots.json"
+   ],
+   "fetched": "2026-12-05T21:35Z",
+   "prefixes": [
+    "136.79.143.251/32",
+    "136.83.20.215/32",
+    "216.73.216.0/22",
+    "34.152.124.140/32",
+    "34.153.21.190/32",
+    "34.162.111.78/32",
+    "34.162.153.71/32",
+    "34.162.191.81/32",
+    "34.162.230.222/32",
+    "34.162.244.71/32",
+    "34.162.27.34/32",
+    "34.162.86.102/32",
+    "34.162.90.102/32",
+    "34.186.252.4/32"
    ]
   }
  }
