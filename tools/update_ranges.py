@@ -25,7 +25,23 @@ SOURCES = {
     "duckduckbot":     ("DuckDuckGo",  ["https://duckduckgo.com/duckduckbot.json"]),
     "duckassistbot":   ("DuckDuckGo",  ["https://duckduckgo.com/duckassistbot.json"]),
     "ccbot":           ("Common Crawl", ["https://index.commoncrawl.org/ccbot.json"]),
+    "claude":          ("Anthropic",   ["https://claude.com/crawling/bots.json"]),   # one list for ClaudeBot, Claude-User, Claude-SearchBot
 }
+
+
+def _collect(node, out):
+    """Pick every IP network out of a JSON file, whatever its layout."""
+    if isinstance(node, dict):
+        for v in node.values():
+            _collect(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _collect(v, out)
+    elif isinstance(node, str) and any(c in node for c in ".:") and len(node) < 50:
+        try:
+            out.append(str(ipaddress.ip_network(node.strip(), strict=False)))
+        except ValueError:
+            pass
 
 
 def fetch(url):
@@ -33,12 +49,9 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=20) as r:
         data = json.loads(r.read().decode("utf-8"))
     out = []
-    for p in data.get("prefixes", []):
-        cidr = p.get("ipv4Prefix") or p.get("ipv6Prefix")
-        if cidr:
-            out.append(str(ipaddress.ip_network(cidr, strict=False)))   # validates every entry
+    _collect(data.get("prefixes", data) if isinstance(data, dict) else data, out)
     if not out:
-        raise ValueError("no prefixes in file")
+        raise ValueError("no IP prefixes found in file")
     return out
 
 

@@ -1,0 +1,56 @@
+# Refreshes the official crawler IP lists once a month, commits the new
+# crawler-ranges.json and redeploys botcost.dev so /verify stays current.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit)
+# and CLOUDFLARE_ACCOUNT_ID.
+name: Refresh crawler IP ranges
+
+on:
+  schedule:
+    - cron: "17 6 1 * *"     # 06:17 UTC on the 1st of each month
+  workflow_dispatch: {}       # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-crawler-ranges
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download published crawler IP lists
+        run: python tools/update_ranges.py
+
+      - name: Commit updated list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add crawler-ranges.json
+          if git diff --cached --quiet; then
+            echo "No change in the IP lists."
+          else
+            git commit -m "Refresh crawler IP ranges ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Build site folder
+        run: python tools/build_deploy.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy _deploy --project-name botcost --branch main --commit-dirty=true
