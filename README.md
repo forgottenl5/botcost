@@ -48,6 +48,10 @@ For the optional email sign-up:
 2. Copy `wrangler.toml.example` to `wrangler.toml` and fill in your database ID and domain.
 3. Deploy with `npx wrangler deploy`.
 
+## Public data
+
+Anonymized bot and probe traffic from botcost.dev itself (CC BY 4.0) is in [`data/`](data/), and also on [Hugging Face](https://huggingface.co/datasets/forgottenl5/small-site-bot-probes-2026) and [Kaggle](https://www.kaggle.com/datasets/forgottenl5/bot-and-secret-probe-traffic-on-a-small-website). The [starter notebook](https://www.kaggle.com/code/forgottenl5/what-actually-hits-a-small-website) (copy in [`kaggle/`](kaggle/)) walks through it in about 10 minutes. Write-up: [Half the AI Crawlers Hitting My Tiny Site Were Fakes](https://botcost.dev/blog/fake-ai-crawlers).
+
 ## Contributing
 
 Bot fingerprints change often. Issues and pull requests that add or correct bots in the `BOTS` list in `analyze.html` are welcome; please include a link to the operator's published user agent or IP list.
