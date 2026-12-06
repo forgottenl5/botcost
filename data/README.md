@@ -34,6 +34,8 @@ What actually hits a small, low-traffic website. Request paths, user agents and 
 
 Write-up: [Half the AI Crawlers Hitting My Tiny Site Were Fakes](https://botcost.dev/blog/fake-ai-crawlers)
 
+Also on Kaggle, with a starter notebook: [dataset](https://www.kaggle.com/datasets/forgottenl5/bot-and-secret-probe-traffic-on-a-small-website) · [notebook](https://www.kaggle.com/code/forgottenl5/what-actually-hits-a-small-website)
+
 ## Headline findings (Nov 5 – Dec 4, 2026)
 
 - 23,530 requests; **63% asked for secret files or known vulnerable paths** (`.env`, `.git/config`, cloud keys, WordPress/PHP exploits).
